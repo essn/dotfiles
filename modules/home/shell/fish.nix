@@ -90,6 +90,11 @@
         openshell completions fish | source
       end
 
+      # docker sbx completions
+      if command -q sbx
+        sbx completion fish | source
+      end
+
       # Runs last, after mise/brew and every other integration has prepended,
       # so wrappers in ~/.local/bin always win
       fish_add_path -gP ~/.local/bin

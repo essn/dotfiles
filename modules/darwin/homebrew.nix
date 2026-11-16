@@ -8,7 +8,7 @@
       extraFlags = [ "--force" ];
     };
 
-    taps = [ ];
+    taps = [ "docker/tap" ];
 
     brews = [
       # Build essentials — kept in Homebrew so Mise can find them when
@@ -54,6 +54,7 @@
       "zed"
       "supercollider"
       "blackhole-16ch"
+      "docker/tap/sbx"
     ];
   };
 }
