@@ -1,4 +1,4 @@
-{ ... }:
+{ username, ... }:
 {
   imports = [
     ../../modules/darwin
@@ -10,7 +10,7 @@
   nix.enable = false;
 
   # Required for user-specific system.defaults and homebrew options
-  system.primaryUser = "jesse";
+  system.primaryUser = username;
 
   system.stateVersion = 5;
 }

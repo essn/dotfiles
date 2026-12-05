@@ -29,7 +29,6 @@
       k = "kubectl";
       slj = "zellij";
       n = "nvim";
-      ptpy = "ptpy";
 
       # Tool replacements
       l = "eza -l --icons";

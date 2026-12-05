@@ -17,8 +17,13 @@
     nvim_config="${config.xdg.configHome}/nvim"
     nvim_source="${dotfilesDir}/modules/home/programs/nvim"
     if [ ! -L "$nvim_config" ] || [ "$(readlink "$nvim_config")" != "$nvim_source" ]; then
-      $DRY_RUN_CMD rm -rf "$nvim_config"
-      $DRY_RUN_CMD ln -sf "$nvim_source" "$nvim_config"
+      if [ -e "$nvim_config" ] && [ ! -L "$nvim_config" ]; then
+        # A real directory/file: keep it rather than deleting user data
+        $DRY_RUN_CMD mv "$nvim_config" "$nvim_config.bak.$(date +%s)"
+      else
+        $DRY_RUN_CMD rm -f "$nvim_config"
+      fi
+      $DRY_RUN_CMD ln -sfn "$nvim_source" "$nvim_config"
     fi
   '';
 }

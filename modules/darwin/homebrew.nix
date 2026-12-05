@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ ... }:
 {
   homebrew = {
     enable = true;

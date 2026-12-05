@@ -73,6 +73,7 @@
       darwinConfigurations."jmbp" = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
         specialArgs = {
+          inherit username;
           dotfilesDir = mkDotfilesDir "/Users/${username}";
         };
         modules = [
@@ -87,6 +88,7 @@
 
       nixosConfigurations."nixos" = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
+        specialArgs = { inherit username; };
         modules = [
           ./hosts/nixos
           home-manager.nixosModules.home-manager
@@ -99,6 +101,7 @@
 
       nixosConfigurations."orbstack" = nixpkgs.lib.nixosSystem {
         system = "aarch64-linux";
+        specialArgs = { inherit username; };
         modules = [
           ./hosts/orbstack
           home-manager.nixosModules.home-manager

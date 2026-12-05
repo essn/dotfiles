@@ -7,17 +7,11 @@
 {
   environment.systemPackages = [ pkgs.omniwm ];
 
-  # OmniWM settings are symlinked out-of-store so edits take effect
-  # immediately (OmniWM live-reloads settings.toml) without `just rebuild`.
+  # OmniWM live-reloads settings.toml, so link its config out-of-store.
   home-manager.sharedModules = [
-    (
-      { config, ... }:
-      {
-        xdg.configFile = lib.mapAttrs' (name: _: {
-          name = "omniwm/${name}";
-          value.source = config.lib.file.mkOutOfStoreSymlink "${dotfilesDir}/modules/darwin/omniwm/${name}";
-        }) (builtins.readDir ./omniwm);
-      }
-    )
+    (import ./mk-live-config.nix { inherit lib dotfilesDir; } {
+      dir = "omniwm";
+      target = "omniwm";
+    })
   ];
 }

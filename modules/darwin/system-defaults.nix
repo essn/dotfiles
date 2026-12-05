@@ -1,4 +1,4 @@
-{ ... }:
+{ username, ... }:
 {
   system.defaults = {
     #   NSGlobalDomain = {
@@ -20,7 +20,7 @@
     #   };
 
     screencapture = {
-      location = "/Users/jesse/Pictures/Screenshots";
+      location = "/Users/${username}/Pictures/Screenshots";
       type = "png";
     };
 

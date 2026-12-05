@@ -1,8 +1,8 @@
-{ pkgs, modulesPath, ... }:
+{ modulesPath, ... }:
 {
   imports = [
     "${modulesPath}/virtualisation/lxc-container.nix"
-    ../../modules/nixos/packages.nix
+    ../../modules/nixos
   ];
 
   networking.hostName = "orbstack";
@@ -31,18 +31,8 @@
   '';
 
   # Enable x86_64 builds via Rosetta
-  nix.extraOptions = "extra-platforms = x86_64-linux i686-linux";
-
-  users.users.jesse = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ];
-    shell = pkgs.zsh;
-  };
-
-  programs.zsh.enable = true;
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
+  nix.settings.extra-platforms = [
+    "x86_64-linux"
+    "i686-linux"
   ];
-  system.stateVersion = "24.11";
 }
