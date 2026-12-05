@@ -112,6 +112,11 @@
         sbx completion fish | source
       end
 
+      # zed completions
+      if command -q zed
+        zed --completions fish | source
+      end
+
       # Runs last, after mise/brew and every other integration has prepended,
       # so wrappers in ~/.local/bin always win
       fish_add_path -gP ~/.local/bin
