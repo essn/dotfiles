@@ -55,6 +55,7 @@
       "supercollider"
       "blackhole-16ch"
       "docker/tap/sbx"
+      "font-hack-nerd-font"
     ];
   };
 }
