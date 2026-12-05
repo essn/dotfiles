@@ -9,6 +9,7 @@
       "~/.orbstack/ssh/config"
       "~/.ssh/config.d/pve"
       "~/.ssh/config.d/rc-pve"
+      "~/.ssh/config.d/straylight"
       # Docker sandboxes (path contains a space, so it must be quoted)
       "\"~/Library/Application Support/com.docker.sandboxes/sandboxes/ssh/config\""
     ];
