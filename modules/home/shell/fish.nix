@@ -34,6 +34,19 @@
         # Tailscale
         abbr tailscale "/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
+
+        if test -f ~/brain/start.sh
+          function brain --description "Boot up Brain vault"
+            set -l script ~/brain/start.sh
+
+            if test -x $script
+              $script $argv
+            else
+              echo "myfunc: $script not found or not executable" >&2
+              return 1
+            end
+          end
+        end
       end
 
       # Editor: prefer hx, fall back through nvim → vim → nano
