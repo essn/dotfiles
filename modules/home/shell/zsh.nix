@@ -94,6 +94,9 @@
         )
 
         if [ $(uname) = "Darwin" ]; then
+          # Tailscale
+          alias tailscale="/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+
           # Homebrew
           eval "$(/opt/homebrew/bin/brew shellenv)"
 

@@ -30,6 +30,10 @@
       if test $(uname) = "Darwin"
         # Set Bitwarden SSH socket
         set -gx SSH_AUTH_SOCK "$HOME/Library/Containers/com.bitwarden.desktop/Data/.bitwarden-ssh-agent.sock"
+
+        # Tailscale
+        abbr tailscale "/Applications/Tailscale.app/Contents/MacOS/Tailscale"
+
       end
 
       # Editor: prefer hx, fall back through nvim → vim → nano
