@@ -34,19 +34,23 @@
         # Tailscale
         abbr tailscale "/Applications/Tailscale.app/Contents/MacOS/Tailscale"
 
+        # TODO: Centralize
+        abbr sbxp sbx run docker.io/sbx/pi:latest --kit ~/code/pi-sbx/pi-mixin
+        abbr sbxb sbx run pi-brain
 
-        if test -f ~/brain/start.sh
-          function brain --description "Boot up Brain vault"
-            set -l script ~/brain/start.sh
-
-            if test -x $script
-              $script $argv
-            else
-              echo "myfunc: $script not found or not executable" >&2
-              return 1
-            end
-          end
-        end
+        # NOTE: Deprecated in favor of sbx
+        # if test -f ~/brain/start.sh
+        #   function brain --description "Boot up Brain vault"
+        #     set -l script ~/brain/start.sh
+        #
+        #     if test -x $script
+        #       $script $argv
+        #     else
+        #       echo "myfunc: $script not found or not executable" >&2
+        #       return 1
+        #     end
+        #   end
+        # end
       end
 
       # Editor: prefer hx, fall back through nvim → vim → nano
