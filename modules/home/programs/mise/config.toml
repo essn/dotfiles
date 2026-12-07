@@ -49,8 +49,6 @@ lua-language-server = "latest"
 
 # Rust utilities
 "cargo:wasm-pack" = "latest"
-"cargo:basalt-tui" = "latest"
-"cargo:llmman" = "latest"
 "aqua:zola" = "latest"
 "aqua:watchexec/cargo-watch" = "latest"
 
