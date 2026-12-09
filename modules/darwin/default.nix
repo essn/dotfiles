@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./activation-banners.nix
     ./system-defaults.nix
     ./homebrew.nix
     ./security.nix
