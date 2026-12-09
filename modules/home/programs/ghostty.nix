@@ -15,7 +15,7 @@ lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     # Window
     window-padding-x = 8
     window-padding-y = 8
-    # macos-titlebar-style = hidden
+    macos-titlebar-style = hidden
 
     # Shell integration
     shell-integration = zsh
