@@ -1,5 +1,6 @@
 [settings]
 experimental = true
+paranoid = true
 
 [settings.npm]
 package_manager = "bun"
