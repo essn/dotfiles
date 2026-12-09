@@ -36,7 +36,8 @@
 
         # TODO: Centralize
         abbr sbxp sbx run docker.io/sbx/pi:latest --kit ~/code/pi-sbx/pi-mixin
-        abbr sbxb sbx run pi-brain
+
+        abbr sbxb sbx run --name pi-brain
 
         # NOTE: Deprecated in favor of sbx
         # if test -f ~/brain/start.sh
