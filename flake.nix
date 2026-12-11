@@ -24,7 +24,7 @@
     let
       username = "jesse";
       # Absolute path to the cloned repo — used for out-of-store symlinks so
-      # files like CLAUDE.md can be edited without running `just rebuild`.
+      # files like the mise config can be edited without running `just rebuild`.
       # Update this if you clone to a different location.
       mkDotfilesDir = homeDirectory: "${homeDirectory}/dotfiles";
 

@@ -17,7 +17,7 @@ On Linux, `just rebuild` picks the NixOS config whose name matches the machine's
 - **Homebrew** (`modules/darwin/homebrew.nix`, macOS only): GUI apps, plus the build libraries mise needs to compile runtimes.
 - **Mise** (`modules/home/programs/mise/config.toml`): language runtimes and LSPs. Nix installs mise and links this config, but `just rebuild` does **not** install the tools. Run `mise install` for that.
 
-Some files are symlinked straight from this repo, so edits apply without a rebuild: the mise config, `~/.claude/CLAUDE.md`, and `.npmrc`/`.bunfig.toml`. These links only work if the repo is cloned to `~/dotfiles`.
+Some files are symlinked straight from this repo, so edits apply without a rebuild: the mise config and `.npmrc`/`.bunfig.toml`. These links only work if the repo is cloned to `~/dotfiles`.
 
 ## Layout
 
@@ -27,7 +27,6 @@ hosts/<host>/    # per-host settings (default.nix = system, home.nix = user)
 modules/home/    # shared user environment (all hosts)
 modules/darwin/  # macOS system config
 modules/nixos/   # NixOS system config
-modules/claude/  # ~/.claude/CLAUDE.md
 justfile         # all the commands below
 ```
 

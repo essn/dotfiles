@@ -13,7 +13,6 @@ Nix flake for macOS (nix-darwin), NixOS, and standalone home-manager hosts. Read
 - Programs with shell integration (zoxide, fzf, atuin, etc.) live in `modules/home/programs/default.nix` with both `enableZshIntegration` and `enableFishIntegration` set
 - zsh is the host shell, fish is the Zellij shell
 - Raw config files (helix/languages.toml, zellij/config.kdl, etc.) live alongside their `.nix` module file and are placed via `xdg.configFile`
-- `modules/claude/CLAUDE.md` is symlinked out-of-store to `~/.claude/CLAUDE.md` — edit it directly without rebuilding
 
 **Known quirks:**
 - `nix.enable = false` is required — Determinate Systems manages the Nix installation, not nix-darwin

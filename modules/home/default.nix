@@ -4,6 +4,5 @@
     ./packages.nix
     ./shell
     ./programs
-    ../claude
   ];
 }
