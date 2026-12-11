@@ -1,81 +1,50 @@
-# Rebuild macOS system configuration
+# Apply config
+[macos]
 rebuild:
-    darwin-rebuild switch --flake .#jmbp
+    sudo darwin-rebuild switch --flake .#jmbp
 
-# Rebuild NixOS configuration (run on the nixos host)
-rebuild-nixos:
-    nixos-rebuild switch --flake .#nixos
+# Apply config (picks the nixosConfiguration matching this hostname)
+[linux]
+rebuild:
+    sudo nixos-rebuild switch --flake .
 
-# First-time jumpbox setup — home-manager isn't installed yet, so run it
-# straight from the flake input (run on the jumpbox host)
-bootstrap-jumpbox:
+# Apply the standalone home-manager config; also works for the first run
+rebuild-jumpbox:
     NIX_CONFIG="experimental-features = nix-command flakes" nix run home-manager/master -- switch --flake .#jumpbox
 
-# Rebuild jumpbox home-manager config, once bootstrapped (run on the jumpbox host)
-rebuild-jumpbox:
-    NIX_CONFIG="experimental-features = nix-command flakes" home-manager switch --flake .#jumpbox
-
-# Update all flake inputs
-update:
-    nix flake update
-
-# Update a specific flake input
-update-input input:
-    nix flake update {{input}}
-
-# Build without switching (useful for checking before applying)
-build:
+# Build and show what would change
+[macos]
+diff:
     darwin-rebuild build --flake .#jmbp
-
-# Build NixOS config without switching (run on the nixos host)
-build-nixos:
-    nixos-rebuild build --flake .#nixos
-
-# Build jumpbox home-manager config without switching (run on the jumpbox host)
-build-jumpbox:
-    NIX_CONFIG="experimental-features = nix-command flakes" home-manager build --flake .#jumpbox
-
-# Show diff between current and new config
-diff: build
     nix store diff-closures /run/current-system ./result
 
-# Show diff for NixOS config (run on the nixos host)
-diff-nixos: build-nixos
+[linux]
+diff:
+    nixos-rebuild build --flake .
     nix store diff-closures /run/current-system ./result
 
-# Garbage collect old generations
+check:
+    nix flake check
+
+# Update all flake inputs, or just the ones named
+update *inputs:
+    nix flake update {{inputs}}
+
 gc:
     nix-collect-garbage -d
     nix store optimise
     mise prune
 
-# Install Verdaccio from the upstream registry (it can't install itself from the local one)
+# Install Verdaccio from upstream (it can't install itself from the local registry)
 bootstrap-verdaccio:
     NPM_CONFIG_REGISTRY=https://registry.npmjs.org BUN_CONFIG_REGISTRY=https://registry.npmjs.org mise install npm:verdaccio
 
-# Check flake for errors
-check:
-    nix flake check
-
-# Install pre-commit hook to format Nix files
-install-hooks:
-    @echo "Installing git pre-commit hook..."
-    @mkdir -p .git/hooks
-    @cp git-hooks/pre-commit .git/hooks/pre-commit
-    @chmod +x .git/hooks/pre-commit
-    @echo "✓ Pre-commit hook installed"
-
-# Uninstall pre-commit hook
-uninstall-hooks:
-    @echo "Removing git pre-commit hook..."
-    @rm -f .git/hooks/pre-commit
-    @echo "✓ Pre-commit hook removed"
-
-# Format all Nix files with nixfmt
 fmt:
-    @echo "Formatting all Nix files..."
-    @find . -name '*.nix' -not -path './result*' -exec nixfmt {} \;
-    @echo "✓ All Nix files formatted"
+    nixfmt $(git ls-files '*.nix')
+
+# Run git-hooks/pre-commit (nixfmt) on every commit
+install-hooks:
+    git config core.hooksPath git-hooks
 
 # Scan the whole Nix store for corruption (re-hashes file contents — can be slow)
 nix-check:
