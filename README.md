@@ -1,84 +1,112 @@
 # dotfiles
 
-System configuration for macOS (nix-darwin) and NixOS, with home-manager for the user environment.
+Nix flake that configures my machines. Every host gets the same user environment (shell, packages, programs) from home-manager; macOS and NixOS hosts also get system-level config.
 
-## Bootstrap
+| Host | Kind | Applies with |
+|---|---|---|
+| `jmbp` | macOS laptop (nix-darwin + home-manager) | `just rebuild` |
+| `nixos` | NixOS machine | `just rebuild` |
+| `orbstack` | NixOS container in OrbStack | `just rebuild` |
+| `jumpbox` | Any Linux with Nix installed (home-manager only) | `just rebuild-jumpbox` |
 
-### macOS
+On Linux, `just rebuild` picks the NixOS config whose name matches the machine's hostname.
 
-Install Nix and Homebrew if not already present:
+## Who installs what
+
+- **Nix** (`modules/home/packages.nix`): CLI tools and almost everything else.
+- **Homebrew** (`modules/darwin/homebrew.nix`, macOS only): GUI apps, plus the build libraries mise needs to compile runtimes.
+- **Mise** (`modules/home/programs/mise/config.toml`): language runtimes and LSPs. Nix installs mise and links this config, but `just rebuild` does **not** install the tools. Run `mise install` for that.
+
+Some files are symlinked straight from this repo, so edits apply without a rebuild: the mise config, `~/.claude/CLAUDE.md`, and `.npmrc`/`.bunfig.toml`. These links only work if the repo is cloned to `~/dotfiles`.
+
+## Layout
+
+```
+flake.nix        # defines the hosts above
+hosts/<host>/    # per-host settings (default.nix = system, home.nix = user)
+modules/home/    # shared user environment (all hosts)
+modules/darwin/  # macOS system config
+modules/nixos/   # NixOS system config
+modules/claude/  # ~/.claude/CLAUDE.md
+justfile         # all the commands below
+```
+
+## Fresh setup
+
+Do these steps on every host first:
+
+1. Clone the repo to `~/dotfiles`. The path matters.
+2. Create `~/.config/git/local` with your identity. It is not tracked, and git includes it:
+   ```
+   [user]
+       name  = Your Name
+       email = you@example.com
+       signingkey = ssh-ed25519 AAAA...
+   ```
+
+### macOS (`jmbp`)
+
 ```bash
+# 1. Install Nix and Homebrew
 curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
 
-Clone and run the first-time switch (`darwin-rebuild` doesn't exist yet on a fresh machine):
-```bash
-git clone <repo-url> ~/dotfiles
+# 2. First switch. darwin-rebuild doesn't exist yet, so run it from the flake
 cd ~/dotfiles
 sudo nix run nix-darwin -- switch --flake .#jmbp
+
+# 3. Install Verdaccio, the local npm registry, from upstream (open a new shell so just/mise are on PATH)
+just bootstrap-verdaccio
+
+# 4. Install runtimes
+mise install
 ```
 
-After the first run, use `just rebuild` for all subsequent applies.
+Step 3 is needed because npm/bun point at Verdaccio on `127.0.0.1:4873`, which a launchd agent starts at login. Verdaccio is itself installed by mise, so the first install has to bypass it. Logs are in `~/Library/Logs/verdaccio.log`.
 
-**Verdaccio:** a launchd agent runs a local npm registry on `127.0.0.1:4873` at login. Mise installs it, but mise also installs npm packages *via* it, so on a fresh machine run `just bootstrap-verdaccio` (installs from upstream) before `just rebuild`. Logs: `~/Library/Logs/verdaccio.log`.
-
-### NixOS
-
-Clone the repo, add your generated hardware config, then switch:
-```bash
-git clone <repo-url> ~/dotfiles
-nixos-generate-config --show-hardware-config > ~/dotfiles/hosts/nixos/hardware-configuration.nix
-cd ~/dotfiles
-nixos-rebuild switch --flake .#nixos
-```
-
-Add `hardware-configuration.nix` to the `imports` list in `hosts/nixos/default.nix`, then commit it. After the first switch, `just rebuild-nixos` works.
-
-### OrbStack
-
-The `orbstack` host (`hosts/orbstack`) uses the NixOS LXC container module instead of a generated hardware config — no `nixos-generate-config` needed.
-
-> **Note:** `hosts/orbstack/default.nix` hardcodes `networking.hostName = "orbstack"`. If your OrbStack machine has a different name, update that value before applying.
+### NixOS (`nixos`)
 
 ```bash
-git clone <repo-url> ~/dotfiles
 cd ~/dotfiles
-nixos-rebuild switch --flake .#orbstack
+nixos-generate-config --show-hardware-config > hosts/nixos/hardware-configuration.nix
+# uncomment ./hardware-configuration.nix in hosts/nixos/default.nix, then commit both
+sudo nixos-rebuild switch --flake .#nixos
 ```
 
-## Personal config (not tracked)
+### OrbStack (`orbstack`)
 
-Create `~/.config/git/local` with your identity:
+It doesn't need a hardware config because it uses the LXC container module. `hosts/orbstack/default.nix` hardcodes `networking.hostName = "orbstack"`, so change it if your machine has a different name.
+
+```bash
+cd ~/dotfiles
+sudo nixos-rebuild switch --flake .#orbstack
 ```
-[user]
-    name  = Your Name
-    email = you@example.com
-    signingkey = ssh-ed25519 AAAA...
+
+### Non-NixOS Linux (`jumpbox`)
+
+This host only gets the home-manager user environment. The flake sets the username to `jumpbox`.
+
+```bash
+cd ~/dotfiles
+# just isn't installed yet, so run what `just rebuild-jumpbox` runs
+NIX_CONFIG="experimental-features = nix-command flakes" nix run home-manager/master -- switch --flake .#jumpbox
 ```
 
 ## Daily use
 
-| Command | Description |
+| Command | What it does |
 |---|---|
-| `just rebuild` | Apply config changes (macOS) |
-| `just rebuild-nixos` | Apply config changes (NixOS) |
-| `just diff` | Preview what would change (macOS) |
-| `just diff-nixos` | Preview what would change (NixOS) |
-| `just update` | Update all flake inputs |
-| `just update-input <input>` | Update a single flake input |
+| `just rebuild` | Apply config (`just rebuild-jumpbox` on the jumpbox) |
+| `just diff` | Build and show what would change (not on jumpbox) |
 | `just check` | Validate the flake |
-| `just gc` | Collect old generations and optimise the store |
+| `just update [input...]` | Update all flake inputs, or only the ones named |
+| `just gc` | Delete old generations, optimise the store, prune mise |
+| `just fmt` | Format all Nix files (`just install-hooks` formats staged ones on commit) |
+
+`just --list` also shows the Nix store check/repair recipes.
 
 ## Adding a host
 
-**macOS:**
-1. Create `hosts/<hostname>/default.nix` and `home.nix` (copy from `hosts/jmbp` as a starting point)
-2. Add a `darwinConfigurations."<hostname>"` entry to `flake.nix` using `mkHmConfig`
-3. Bootstrap on the new machine: `sudo nix run nix-darwin -- switch --flake .#<hostname>`
-
-**NixOS:**
-1. Create `hosts/<hostname>/default.nix` and `home.nix` (copy from `hosts/nixos` as a starting point)
-2. Add a `nixosConfigurations."<hostname>"` entry to `flake.nix` using `mkHmConfig`
-3. Generate and commit `hardware-configuration.nix` for the machine
-4. Bootstrap: `nixos-rebuild switch --flake .#<hostname>`
+1. Copy the closest `hosts/<host>/` directory to `hosts/<new-name>/`.
+2. Add an entry to `flake.nix` next to the matching existing host: `darwinConfigurations`, `nixosConfigurations`, or `homeConfigurations` via `mkStandaloneHome`.
+3. Bootstrap it the same way as the host you copied.
