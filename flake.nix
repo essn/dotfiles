@@ -1,5 +1,5 @@
 {
-  description = "System configuration (macOS + NixOS)";
+  description = "User environments for macOS and Debian";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -15,7 +15,6 @@
 
   outputs =
     {
-      self,
       nixpkgs,
       nix-darwin,
       home-manager,
@@ -46,8 +45,7 @@
             };
         };
 
-      # Standalone home-manager config for non-NixOS hosts (Nix installed on
-      # top of another distro) — no system-level module to manage.
+      # Standalone Home Manager for Debian and other non-NixOS hosts.
       mkStandaloneHome =
         {
           system,
@@ -86,11 +84,11 @@
         ];
       };
 
-      homeConfigurations."jumpbox" = mkStandaloneHome {
+      homeConfigurations.finn = mkStandaloneHome {
         system = "x86_64-linux";
-        username = "jumpbox";
-        homeDirectory = "/home/jumpbox";
-        hostHome = ./hosts/jumpbox/home.nix;
+        username = "jesse";
+        homeDirectory = "/home/jesse";
+        hostHome = ./hosts/finn/home.nix;
       };
     };
 }

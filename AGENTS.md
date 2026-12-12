@@ -1,6 +1,6 @@
 # dotfiles
 
-Nix flake for macOS (nix-darwin) and NixOS hosts. Read `README.md` for hosts, layout, bootstrap, and `just` commands.
+Nix flake for macOS (nix-darwin) and standalone Home Manager on Debian. Read `README.md` for hosts, layout, bootstrap, and `just` commands.
 
 ## Key conventions
 

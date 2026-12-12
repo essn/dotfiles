@@ -3,9 +3,9 @@
 rebuild:
     sudo darwin-rebuild switch --flake .#jmbp
 
-# Apply the standalone home-manager config; also works for the first run
-rebuild-jumpbox:
-    NIX_CONFIG="experimental-features = nix-command flakes" nix run home-manager/master -- switch --flake .#jumpbox
+# Apply the standalone Home Manager config on finn; also works for the first run
+rebuild-finn:
+    NIX_CONFIG="experimental-features = nix-command flakes" nix run home-manager/master -- switch --flake .#finn
 
 # Build and show what would change
 [macos]
