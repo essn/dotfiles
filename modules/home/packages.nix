@@ -21,6 +21,7 @@
       # Nix utils
       statix
       nixfmt
+      nil
 
       # Modern CLI replacements (used by shell aliases)
       ripgrep
