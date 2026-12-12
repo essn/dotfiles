@@ -68,7 +68,7 @@ cd ~/dotfiles
 NIX_CONFIG="experimental-features = nix-command flakes" nix run home-manager/master -- switch --flake .#finn
 ```
 
-After that, use `just rebuild-finn` on `finn`. Debian/Ansible owns the OS, SSH server, Tailscale, firewall, and system packages; Home Manager owns Jesse's user packages and configuration.
+After that, use `just rebuild-finn` on `finn`. Debian/Ansible owns the OS, SSH server, Tailscale, firewall, and system packages; Home Manager owns the user's packages and configuration.
 
 ## Daily use
 

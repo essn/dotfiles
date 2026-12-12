@@ -21,7 +21,7 @@
       ...
     }:
     let
-      username = "jesse";
+      darwinUsername = "jesse";
       # Absolute path to the cloned repo — used for out-of-store symlinks so
       # files like the mise config can be edited without running `just rebuild`.
       # Update this if you clone to a different location.
@@ -36,11 +36,11 @@
           home-manager.extraSpecialArgs = {
             dotfilesDir = mkDotfilesDir homeDirectory;
           };
-          home-manager.users.${username} =
+          home-manager.users.${darwinUsername} =
             { lib, ... }:
             {
               imports = [ hostHome ];
-              home.username = lib.mkForce username;
+              home.username = lib.mkForce darwinUsername;
               home.homeDirectory = lib.mkForce homeDirectory;
             };
         };
@@ -63,6 +63,7 @@
             {
               home.username = username;
               home.homeDirectory = homeDirectory;
+              home.backupFileExtension = "bak";
             }
           ];
         };
@@ -71,14 +72,14 @@
       darwinConfigurations."jmbp" = nix-darwin.lib.darwinSystem {
         system = "aarch64-darwin";
         specialArgs = {
-          inherit username;
-          dotfilesDir = mkDotfilesDir "/Users/${username}";
+          username = darwinUsername;
+          dotfilesDir = mkDotfilesDir "/Users/${darwinUsername}";
         };
         modules = [
           ./hosts/jmbp
           home-manager.darwinModules.home-manager
           (mkHmConfig {
-            homeDirectory = "/Users/${username}";
+            homeDirectory = "/Users/${darwinUsername}";
             hostHome = ./hosts/jmbp/home.nix;
           })
         ];
@@ -86,8 +87,8 @@
 
       homeConfigurations.finn = mkStandaloneHome {
         system = "x86_64-linux";
-        username = "jesse";
-        homeDirectory = "/home/jesse";
+        username = "case";
+        homeDirectory = "/home/case";
         hostHome = ./hosts/finn/home.nix;
       };
     };
