@@ -1,6 +1,6 @@
 # dotfiles
 
-Nix flake for macOS (nix-darwin), NixOS, and standalone home-manager hosts. Read `README.md` for hosts, layout, bootstrap, and `just` commands.
+Nix flake for macOS (nix-darwin) and NixOS hosts. Read `README.md` for hosts, layout, bootstrap, and `just` commands.
 
 ## Key conventions
 
@@ -23,3 +23,7 @@ Nix flake for macOS (nix-darwin), NixOS, and standalone home-manager hosts. Read
 ## Validation
 
 Run `just check` before `just rebuild`.
+
+## Sandbox
+
+Work within the sandbox. If a command fails because of sandbox restrictions, stop and ask the user how to proceed.

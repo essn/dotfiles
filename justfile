@@ -3,11 +3,6 @@
 rebuild:
     sudo darwin-rebuild switch --flake .#jmbp
 
-# Apply config (picks the nixosConfiguration matching this hostname)
-[linux]
-rebuild:
-    sudo nixos-rebuild switch --flake .
-
 # Apply the standalone home-manager config; also works for the first run
 rebuild-jumpbox:
     NIX_CONFIG="experimental-features = nix-command flakes" nix run home-manager/master -- switch --flake .#jumpbox
@@ -16,11 +11,6 @@ rebuild-jumpbox:
 [macos]
 diff:
     darwin-rebuild build --flake .#jmbp
-    nix store diff-closures /run/current-system ./result
-
-[linux]
-diff:
-    nixos-rebuild build --flake .
     nix store diff-closures /run/current-system ./result
 
 check:

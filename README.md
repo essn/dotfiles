@@ -5,11 +5,7 @@ Nix flake that configures my machines. Every host gets the same user environment
 | Host | Kind | Applies with |
 |---|---|---|
 | `jmbp` | macOS laptop (nix-darwin + home-manager) | `just rebuild` |
-| `nixos` | NixOS machine | `just rebuild` |
-| `orbstack` | NixOS container in OrbStack | `just rebuild` |
-| `jumpbox` | Any Linux with Nix installed (home-manager only) | `just rebuild-jumpbox` |
-
-On Linux, `just rebuild` picks the NixOS config whose name matches the machine's hostname.
+| `finn` | NixOS jumpbox (home-manager + system config) | `just rebuild-finn` |
 
 ## Who installs what
 
@@ -63,40 +59,22 @@ mise install
 
 Step 3 is needed because npm/bun point at Verdaccio on `127.0.0.1:4873`, which a launchd agent starts at login. Verdaccio is itself installed by mise, so the first install has to bypass it. Logs are in `~/Library/Logs/verdaccio.log`.
 
-### NixOS (`nixos`)
+### NixOS (`finn`)
+
+`finn` is installed with nixos-anywhere and disko; see the finn rebuild task for the full procedure. Once it is up, deploy from the MacBook:
 
 ```bash
 cd ~/dotfiles
-nixos-generate-config --show-hardware-config > hosts/nixos/hardware-configuration.nix
-# uncomment ./hardware-configuration.nix in hosts/nixos/default.nix, then commit both
-sudo nixos-rebuild switch --flake .#nixos
-```
-
-### OrbStack (`orbstack`)
-
-It doesn't need a hardware config because it uses the LXC container module. `hosts/orbstack/default.nix` hardcodes `networking.hostName = "orbstack"`, so change it if your machine has a different name.
-
-```bash
-cd ~/dotfiles
-sudo nixos-rebuild switch --flake .#orbstack
-```
-
-### Non-NixOS Linux (`jumpbox`)
-
-This host only gets the home-manager user environment. The flake sets the username to `jumpbox`.
-
-```bash
-cd ~/dotfiles
-# just isn't installed yet, so run what `just rebuild-jumpbox` runs
-NIX_CONFIG="experimental-features = nix-command flakes" nix run home-manager/master -- switch --flake .#jumpbox
+just rebuild-finn
 ```
 
 ## Daily use
 
 | Command | What it does |
 |---|---|
-| `just rebuild` | Apply config (`just rebuild-jumpbox` on the jumpbox) |
-| `just diff` | Build and show what would change (not on jumpbox) |
+| `just rebuild` | Apply the macOS config |
+| `just rebuild-finn` | Deploy the NixOS config to `finn` from the MacBook |
+| `just diff` | Build and show what would change (macOS) |
 | `just check` | Validate the flake |
 | `just update [input...]` | Update all flake inputs, or only the ones named |
 | `just gc` | Delete old generations, optimise the store, prune mise |
@@ -107,5 +85,5 @@ NIX_CONFIG="experimental-features = nix-command flakes" nix run home-manager/mas
 ## Adding a host
 
 1. Copy the closest `hosts/<host>/` directory to `hosts/<new-name>/`.
-2. Add an entry to `flake.nix` next to the matching existing host: `darwinConfigurations`, `nixosConfigurations`, or `homeConfigurations` via `mkStandaloneHome`.
+2. Add an entry to `flake.nix` next to the matching existing host: `darwinConfigurations` or `nixosConfigurations`.
 3. Bootstrap it the same way as the host you copied.

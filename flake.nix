@@ -86,32 +86,6 @@
         ];
       };
 
-      nixosConfigurations."nixos" = nixpkgs.lib.nixosSystem {
-        system = "aarch64-linux";
-        specialArgs = { inherit username; };
-        modules = [
-          ./hosts/nixos
-          home-manager.nixosModules.home-manager
-          (mkHmConfig {
-            homeDirectory = "/home/${username}";
-            hostHome = ./hosts/nixos/home.nix;
-          })
-        ];
-      };
-
-      nixosConfigurations."orbstack" = nixpkgs.lib.nixosSystem {
-        system = "aarch64-linux";
-        specialArgs = { inherit username; };
-        modules = [
-          ./hosts/orbstack
-          home-manager.nixosModules.home-manager
-          (mkHmConfig {
-            homeDirectory = "/home/${username}";
-            hostHome = ./hosts/orbstack/home.nix;
-          })
-        ];
-      };
-
       homeConfigurations."jumpbox" = mkStandaloneHome {
         system = "x86_64-linux";
         username = "jumpbox";
