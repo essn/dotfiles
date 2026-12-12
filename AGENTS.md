@@ -26,4 +26,4 @@ Run `just check` before `just rebuild`.
 
 ## Sandbox
 
-Work within the sandbox. If a command fails because of sandbox restrictions, stop and ask the user how to proceed.
+Work within the sandbox. If sandbox restrictions block validation, give the user the exact command to run outside the sandbox and ask them to share the result. Continue work that does not depend on that result.
