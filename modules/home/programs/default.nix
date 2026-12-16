@@ -50,6 +50,17 @@
     enableFishIntegration = true;
   };
 
+  # Pay-respects — corrects the previous failed command (alias: ff)
+  programs.pay-respects = {
+    enable = true;
+    options = [
+      "--alias"
+      "ff"
+    ];
+    enableZshIntegration = true;
+    enableFishIntegration = true;
+  };
+
   # Starship — fish integration (zsh integration handled in starship.nix)
   programs.starship.enableFishIntegration = true;
 }
