@@ -7,6 +7,9 @@
       # Disable greeting
       set -g fish_greeting
 
+      # Disable fish's persistent history; atuin handles history
+      set -g fish_history ""
+
       # Path additions
       fish_add_path -gP ~/.local/bin
       fish_add_path -gP ~/bin
