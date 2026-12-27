@@ -44,6 +44,7 @@
       "checksec"
       "z3" # openshell dependency
       "openshell"
+      "teleport"
     ];
 
     casks = [
