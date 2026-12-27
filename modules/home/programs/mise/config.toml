@@ -62,3 +62,4 @@ cilium-cli = "0.20.3"
 
 # TUIs
 "aqua:erikjuhani/basalt" = "0.14.0"
+fnox = { version = "1.55.0", workflow = "release.yml" }
