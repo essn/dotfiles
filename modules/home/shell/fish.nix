@@ -251,6 +251,15 @@
         '';
       };
 
+      whereami = {
+        description = "Find files by name in current directory";
+        body = ''
+          if command -q jq
+            curl -s https://ipinfo.io | jq
+          end
+        '';
+      };
+
       ff = {
         description = "Find files by name in current directory";
         body = ''

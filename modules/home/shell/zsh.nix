@@ -145,6 +145,11 @@
           mkdir -p "$1" && cd "$1"
         }
 
+        # Create a directory and cd into it
+        whereami() {
+          curl -s https://ipinfo.io | jq
+        }
+
         # Timestamped backup of a file or directory
         backup() {
           if [ $# -eq 0 ]; then
